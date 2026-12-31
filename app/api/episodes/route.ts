@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   const intensity = ["suave","moderada","intensa","devastadora"].includes(b.intensity) ? b.intensity : null;
   const category = String(b.category || "").trim().slice(0,80);
   const photo = String(b.photoUrl || "").trim();
-  if (photo && (!/^data:image\\/(jpeg|png|webp|gif);base64,/i.test(photo) || photo.length > 4300000))
+  if (photo && (!/^data:image\/(jpeg|png|webp|gif);base64,/i.test(photo) || photo.length > 4300000))
     return NextResponse.json({ error: "La fotografía debe ser JPG, PNG, WEBP o GIF y pesar máximo 3 MB." }, { status: 400 });
   if (!category || !intensity || (precision !== "unknown" && !b.eventDate))
     return NextResponse.json({ error: "Completa la fecha y la categoría del episodio." }, { status: 400 });
