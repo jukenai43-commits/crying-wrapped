@@ -18,6 +18,9 @@ export async function POST(req: Request) {
   if (!category || !intensity || (precision !== "unknown" && !b.eventDate))
     return NextResponse.json({ error: "Completa la fecha y la categoría del episodio." }, { status: 400 });
   const date = precision === "unknown" ? null : b.eventDate;
+  if (b.contextType && b.contextName && String(b.contextName).trim()) {
+    await pool.query("INSERT INTO crying_contexts(user_id,context_type,name) VALUES($1,$2,$3) ON CONFLICT(user_id,context_type,name) DO NOTHING", [user.id,String(b.contextType).slice(0,40),String(b.contextName).trim().slice(0,120)]);
+  }
   const result = await pool.query(
     `INSERT INTO crying_episodes(user_id,event_date,date_precision,event_time,intensity,category,context_type,context_name,note,photo_url)
      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
