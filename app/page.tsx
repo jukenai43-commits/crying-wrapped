@@ -13,7 +13,8 @@ const defaults = ["Amor y relaciones","Familia","Amistades","Estudios o trabajo"
 const intensities = [{id:"suave",label:"Suave"},{id:"moderada",label:"Moderada"},{id:"intensa",label:"Intensa"},{id:"devastadora",label:"Devastadora"}];
 type User = {id:string;email:string;display_name:string;palette:string|null};
 type Episode = {id:string;event_date:string|null;date_precision:string;event_time:string|null;intensity:string;category:string;context_type:string|null;context_name:string|null;note:string|null;photo_url:string|null;created_at:string};
-type Category = {id:string;name:string};\ntype ContextEntry = {id:string;context_type:string;name:string};
+type Category = {id:string;name:string};
+type ContextEntry = {id:string;context_type:string;name:string};
 type View = "diary"|"archive"|"calendar"|"stats"|"wrapped"|"settings";
 export default function Home() {
  const [user,setUser]=useState<User|null>(null), [mode,setMode]=useState<"login"|"register">("login"), [email,setEmail]=useState(""), [password,setPassword]=useState(""), [displayName,setDisplayName]=useState("");
